@@ -1,0 +1,38 @@
+
+name: RyanPlayer iOS Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode Project
+        run: xcodegen generate
+
+      - name: Build RyanPlayer
+        run: |
+          xcodebuild \
+            -project RyanPlayer.xcodeproj \
+            -scheme RyanPlayer \
+            -sdk iphonesimulator \
+            -configuration Debug \
+            -derivedDataPath build \
+            build
+
+      - name: Upload App
+        uses: actions/upload-artifact@v4
+        with:
+          name: RyanPlayer-iOS
+          path: build/Build/Products/Debug-iphonesimulator/RyanPlayer.app
