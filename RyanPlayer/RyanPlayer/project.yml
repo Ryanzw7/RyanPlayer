@@ -1,0 +1,22 @@
+
+name: RyanPlayer
+
+options:
+  bundleIdPrefix: com.ryansound
+  deploymentTarget:
+    iOS: "16.0"
+
+targets:
+  RyanPlayer:
+    type: application
+    platform: iOS
+    sources:
+      - path: RyanPlayer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.ryansound.ryanplayer
+        PRODUCT_NAME: RyanPlayer
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
